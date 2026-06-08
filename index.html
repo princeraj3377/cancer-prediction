@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Breast Cancer Prediction</title>
+    <style>
+        .box {
+            width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            text-align: center;
+        }
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F7FA;
+        }
+    </style>
+
+    
+</head>
+<body>
+    <div class="box">
+
+        <h1>Breast Cancer Prediction</h1>
+
+        <input type="number" step="any" id="radius_mean" placeholder="Radius Mean"><br><br>
+        <input type="number" step="any" id="texture_mean" placeholder="Texture Mean"><br><br>
+
+        <button onclick="predict()">Predict</button>
+
+        <h2 id="result"></h2>
+    </div>
+
+
+
+    
+
+    <script>
+        async function predict() {
+            const data = {
+                radius_mean: parseFloat(document.getElementById("radius_mean").value),
+                texture_mean: parseFloat(document.getElementById("texture_mean").value),
+
+                perimeter_mean: 92.4,
+                area_mean: 654.3,
+                smoothness_mean: 0.098,
+                compactness_mean: 0.105,
+                concavity_mean: 0.089,
+                concave_points_mean: 0.052,
+                symmetry_mean: 0.181,
+                fractal_dimension_mean: 0.062,
+
+                radius_se: 0.42,
+                texture_se: 1.12,
+                perimeter_se: 2.95,
+                area_se: 38.6,
+                smoothness_se: 0.006,
+                compactness_se: 0.024,
+                concavity_se: 0.031,
+                concave_points_se: 0.012,
+                symmetry_se: 0.018,
+                fractal_dimension_se: 0.003,
+
+                radius_worst: 16.8,
+                texture_worst: 26.4,
+                perimeter_worst: 110.2,
+                area_worst: 890.5,
+                smoothness_worst: 0.135,
+                compactness_worst: 0.245,
+                concavity_worst: 0.285,
+                concave_points_worst: 0.145,
+                symmetry_worst: 0.295,
+                fractal_dimension_worst: 0.085
+            };
+
+            const response = await fetch("http://127.0.0.1:8000/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+
+            document.getElementById("result").innerText =
+                "Prediction: " + result.diagnosis;
+        }
+    </script>
+</body>
+</html>
